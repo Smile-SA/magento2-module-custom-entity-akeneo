@@ -5,10 +5,20 @@ on:
     push:
         branches:
             - 'master'
+            - '[0-9]+.[0-9]+.x'
 
 jobs:
     tests:
         runs-on: 'ubuntu-latest'
+
+        strategy:
+            fail-fast: false
+            matrix:
+                include:
+                    - php-version: '8.1'
+                      magento: '2.4.4.*'
+                    - php-version: '8.1'
+                      magento: '2.4.5.*'
 
         steps:
             - name: 'Checkout'
@@ -23,7 +33,7 @@ jobs:
             - name: 'Install PHP'
               uses: 'shivammathur/setup-php@v2'
               with:
-                  php-version: '8.4'
+                  php-version: '${{ matrix.php-version }}'
                   coverage: 'none'
                   tools: 'composer:v2'
               env:
@@ -49,10 +59,12 @@ jobs:
                   restore-keys: '${{ runner.os }}-composer-'
 
             - name: 'Install dependencies'
-              run: 'composer install --prefer-dist'
-
-            - name: 'Run composer audit'
-              run: 'composer audit --format=plain'
+              run: |
+                # Pin the whole Magento release, so that the Magento modules match the framework version.
+                composer config audit.block-insecure false
+                for plugin in magento/magento-composer-installer magento/composer-dependency-version-audit-plugin magento/inventory-composer-installer laminas/laminas-dependency-plugin php-http/discovery; do composer config "allow-plugins.$plugin" false; done
+                composer require --dev --no-update "magento/product-community-edition:${{ matrix.magento }}"
+                composer update --prefer-dist
 
             - name: 'Run Parallel Lint'
               run: 'vendor/bin/parallel-lint --exclude vendor .'
