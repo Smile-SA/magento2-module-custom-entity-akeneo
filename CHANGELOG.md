@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## 1.1.1 - Unreleased
+
+- Require `smile/module-custom-entity ^1.3.12` (previously `>=1.3.12`, without upper bound)
+
 ## 1.1.0 - 2026-12-01
 
 - Supported platforms: Magento 2.4.6 and later, Mage-OS 1.0.0 and later (tested up to Magento 2.4.9 and Mage-OS 4.0), PHP 8.1 to 8.5
