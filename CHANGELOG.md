@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## 1.1.0 - Unreleased
+## 1.1.0 - 2026-12-01
 
 - Supported platforms: Magento 2.4.6 and later, Mage-OS 1.0.0 and later (tested up to Magento 2.4.9 and Mage-OS 4.0), PHP 8.1 to 8.5
 - `composer.json` now states it: `php ^8.1` and `magento/framework >=103.0.6` (previously `php ^8.0` and any `magento/framework` version)
